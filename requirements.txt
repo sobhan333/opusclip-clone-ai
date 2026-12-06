@@ -1,0 +1,45 @@
+# ============================================================================
+#  OpusClip Clone - AI  ::  pinned, tested dependency set
+#  Python 3.11 is REQUIRED (mediapipe + faster-whisper have no 3.13/3.14 wheels).
+#      python3.11 -m venv .venv
+#      .venv\Scripts\activate
+#      pip install -r requirements.txt
+# ============================================================================
+
+# --- ASR (word-level timestamps, CUDA-capable) ------------------------------
+faster-whisper>=1.1.0,<2.0        # CTranslate2 backend; device="cuda", int8_float16
+ctranslate2>=4.4.0                # pinned by faster-whisper, listed for clarity
+
+# --- LLM moment detection (DeepInfra, OpenAI-compatible) --------------------
+openai>=1.40.0,<3.0
+
+# --- Framing (face tracking) -----------------------------------------------
+mediapipe>=0.10.14,<0.11          # face detection, CPU / TFLite
+# opencv-contrib-python (not opencv-python) provides `cv2`: mediapipe already
+# depends on the contrib build, and installing both puts two OpenCV wheels in the
+# same cv2/ directory, so whichever was installed last silently wins.
+opencv-contrib-python>=4.10,<5
+numpy>=1.26,<3.0
+
+# --- Rendering --------------------------------------------------------------
+ffmpeg-python>=0.2.0,<0.3         # thin wrapper; the real work is done by ffmpeg.exe
+
+# --- CUDA user-space libraries needed by CTranslate2 on Windows -------------
+# faster-whisper does NOT ship cuBLAS/cuDNN. Without these, device="cuda"
+# raises "Could not load library cudnn_ops64_9.dll" even with a working driver.
+nvidia-cublas-cu12>=12.4.5.8 ; sys_platform == "win32"
+nvidia-cudnn-cu12>=9.1.0.70 ; sys_platform == "win32"
+
+# ============================================================================
+#  OPTIONAL — CUDA PyTorch
+#  This pipeline uses CTranslate2 (whisper) and TFLite (mediapipe), so PyTorch
+#  is NOT required and is left out to save ~2.5 GB of download. Install it only
+#  if you extend the app with torch-based models (pyannote diarization, torch
+#  vision scorers, Silero VAD, ...). CUDA 12.1 wheels for the RTX 3060 Ti:
+#
+#      pip install torch==2.5.1 torchaudio==2.5.1 ^
+#          --index-url https://download.pytorch.org/whl/cu121
+#
+#  (Plain `pip install torch` gives you the CPU build on Windows and silently
+#   disables CUDA: verify with python -c "import torch;print(torch.cuda.is_available())")
+# ============================================================================

@@ -1,0 +1,29 @@
+[
+  {
+    "title": "The Hidden Struggle of Video Editing",
+    "start_time": 2.93,
+    "end_time": 9.12,
+    "virality_score": 90,
+    "reasoning": "Personal confession about the toll of manual editing, payoff of nearly killing the channel.",
+    "clip_id": 1,
+    "duration": 6.19
+  },
+  {
+    "title": "The Game-Changing Pipeline",
+    "start_time": 9.6,
+    "end_time": 17.27,
+    "virality_score": 85,
+    "reasoning": "Introduction of automated pipeline, payoff of increased efficiency and output.",
+    "clip_id": 2,
+    "duration": 7.67
+  },
+  {
+    "title": "The Real Secret to Viral Clips",
+    "start_time": 21.35,
+    "end_time": 25.913,
+    "virality_score": 80,
+    "reasoning": "Contrarian take on editing, payoff of identifying the true challenge.",
+    "clip_id": 3,
+    "duration": 4.563
+  }
+]
